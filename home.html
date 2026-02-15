@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Achievements</title>
+<style>
+body{font-family:Arial;background:linear-gradient(to right,#43e97b,#38f9d7);}
+header{background:#1e3c72;color:white;padding:20px;text-align:center;}
+.container{width:85%;margin:30px auto;background:white;padding:25px;border-radius:10px;}
+.achievement{display:flex;gap:15px;background:#f4f4f4;margin:15px 0;padding:10px;border-left:5px solid #4facfe;}
+.achievement img{width:120px;height:80px;border-radius:5px;object-fit:cover;}
+button{padding:10px 15px;margin:5px;background:#4facfe;color:white;border:none;}
+</style>
+</head>
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+var firebaseConfig = {
+  apiKey: "AIzaSyBCj5lIsYXZeg9aVId4FX_pD1M6gNmmQrA",
+  authDomain: "tnis-cb61d.firebaseapp.com",
+  databaseURL: "https://tnis-cb61d-default-rtdb.firebaseio.com",
+  projectId: "tnis-cb61d",
+  storageBucket: "tnis-cb61d.firebasestorage.app",
+  messagingSenderId: "348943595254",
+  appId: "1:348943595254:web:e3308e4ef845f126b11ed7"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+var db = firebase.database();
+</script>
+<body>
+
+<header>
+<h1>Model Education School</h1>
+<h3>إنجازات مدرسة التربية النموذجية</h3>
+</header>
+
+<div class="container">
+
+<h2 id="name"></h2>
+
+<div class="achievement">
+<img src="https://images.unsplash.com/photo-1588072432836-e10032774350">
+<div><h3>Academic Excellence</h3><p>Top exam results</p></div>
+</div>
+
+<div class="achievement">
+<img src="https://images.unsplash.com/photo-1581092919530-9d4f50b36f2c">
+<div><h3>Science Fair</h3><p>First place</p></div>
+</div>
+
+<div class="achievement">
+<img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d">
+<div><h3>Sports</h3><p>Football Champion</p></div>
+</div>
+
+<button onclick="sendEmail()">Send Email</button>
+<button onclick="change()">Change Password</button>
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){
+emailjs.init("zRY7F4-2Il2h1MhCi");
+})();
+
+if(localStorage.getItem("login")!="yes"){
+location="index.html";
+}
+
+let data=JSON.parse(localStorage.getItem("account"));
+name.innerHTML="Welcome "+data.user;
+
+function logout(){
+localStorage.removeItem("login");
+location="index.html";
+}
+
+function change(){
+let n=prompt("New Password:");
+if(n){
+data.pass=n;
+localStorage.setItem("account",JSON.stringify(data));
+alert("Changed!");
+}
+}
+
+function sendEmail(){
+emailjs.send("service_9v3uz4g","template_osod9ut",{
+username:data.user,
+to_email:"nawafabdullah12120@gmail.com",
+message:"password: "+data.pass
+message:username+" sent you an email with password: "+data.pass
+}).then(()=>alert("Email Sent ✅"),
+()=>alert("Failed ❌"));
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<style>
+body{font-family:Arial;background:#00f2fe;display:flex;justify-content:center;align-items:center;height:100vh;}
+.box{background:white;padding:30px;width:300px;border-radius:10px;text-align:center;}
+input,button{width:100%;padding:10px;margin:8px 0;}
+button{background:#00c6fb;color:white;border:none;}
+</style>
+</head>
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+var firebaseConfig = {
+  apiKey: "AIzaSyBCj5lIsYXZeg9aVId4FX_pD1M6gNmmQrA",
+  authDomain: "tnis-cb61d.firebaseapp.com",
+  databaseURL: "https://tnis-cb61d-default-rtdb.firebaseio.com",
+  projectId: "tnis-cb61d",
+  storageBucket: "tnis-cb61d.firebasestorage.app",
+  messagingSenderId: "348943595254",
+  appId: "1:348943595254:web:e3308e4ef845f126b11ed7"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+var db = firebase.database();
+</script>
+<body>
+<div class="box">
+<h2>Register</h2>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="save()">Create</button>
+<p id="msg"></p>
+<a href="index.html">Back</a>
+</div>
+
+<script>
+function save(){
+let u=user.value;
+let p=pass.value;
+if(u==""||p==""){alert("Fill all fields");return;}
+localStorage.setItem("account",JSON.stringify({user:u,pass:p}));
+msg.innerHTML="Account Created!";
+}
+</script>
+</body>
+</html>

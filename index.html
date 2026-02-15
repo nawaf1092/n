@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<style>
+body{font-family:Arial;background:#4facfe;display:flex;justify-content:center;align-items:center;height:100vh;}
+.box{background:white;padding:30px;width:300px;border-radius:10px;text-align:center;}
+input,button{width:100%;padding:10px;margin:8px 0;}
+button{background:#4facfe;color:white;border:none;}
+</style>
+</head>
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+var firebaseConfig = {
+  apiKey: "AIzaSyBCj5lIsYXZeg9aVId4FX_pD1M6gNmmQrA",
+  authDomain: "tnis-cb61d.firebaseapp.com",
+  databaseURL: "https://tnis-cb61d-default-rtdb.firebaseio.com",
+  projectId: "tnis-cb61d",
+  storageBucket: "tnis-cb61d.firebasestorage.app",
+  messagingSenderId: "348943595254",
+  appId: "1:348943595254:web:e3308e4ef845f126b11ed7"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+var db = firebase.database();
+</script>
+<body>
+<div class="box">
+<h2>Login</h2>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="msg"></p>
+<a href="register.html">Create Account</a>
+</div>
+
+<script>
+function login(){
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+let data=JSON.parse(localStorage.getItem("account"));
+if(!data){msg.innerHTML="No account!";return;}
+if(u==data.user && p==data.pass){
+localStorage.setItem("login","yes");
+location="home.html";
+}else{msg.innerHTML="Wrong info!";}
+}
+</script>
+</body>
+</html>
